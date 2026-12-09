@@ -1,0 +1,647 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default Theme: Dark Mode (IronRation Kinetic Charcoal & Kinetic Lime) */
+  :root,
+  [data-theme="dark"] {
+    --ir-surface: 15 17 14;
+    --ir-surface-dim: 10 12 9;
+    --ir-surface-bright: 26 29 24;
+    --ir-surface-container-lowest: 24 27 23;
+    --ir-surface-container-low: 32 36 30;
+    --ir-surface-container: 40 45 38;
+    --ir-surface-container-high: 49 55 46;
+    --ir-surface-container-highest: 60 67 56;
+    --ir-on-surface: 241 242 235;
+    --ir-on-surface-variant: 197 204 189;
+    --ir-inverse-surface: 34 39 31;
+    --ir-inverse-on-surface: 244 246 238;
+    --ir-outline: 148 156 139;
+    --ir-outline-variant: 76 84 71;
+    --ir-surface-tint: 148 206 96;
+    --ir-primary: 148 206 96;
+    --ir-on-primary: 15 29 5;
+    --ir-primary-container: 182 232 137;
+    --ir-on-primary-container: 18 39 2;
+    --ir-inverse-primary: 164 213 120;
+    --ir-secondary: 182 193 169;
+    --ir-on-secondary: 22 28 18;
+    --ir-secondary-container: 48 58 39;
+    --ir-on-secondary-container: 214 227 196;
+    --ir-tertiary: 214 189 138;
+    --ir-on-tertiary: 34 27 9;
+    --ir-tertiary-container: 70 59 38;
+    --ir-on-tertiary-container: 242 227 195;
+    --ir-error: 248 113 113;
+    --ir-on-error: 40 8 8;
+    --ir-error-container: 127 29 29;
+    --ir-on-error-container: 254 226 226;
+    --ir-primary-fixed: 191 241 145;
+    --ir-primary-fixed-dim: 164 213 120;
+    --ir-on-primary-fixed: 13 32 0;
+    --ir-on-primary-fixed-variant: 40 80 0;
+    --ir-secondary-fixed: 48 58 39;
+    --ir-secondary-fixed-dim: 70 84 56;
+    --ir-on-secondary-fixed: 219 231 201;
+    --ir-on-secondary-fixed-variant: 191 203 174;
+    --ir-tertiary-fixed: 61 52 34;
+    --ir-tertiary-fixed-dim: 98 84 55;
+    --ir-on-tertiary-fixed: 245 232 204;
+    --ir-on-tertiary-fixed-variant: 214 196 158;
+    --ir-background: 15 17 14;
+    --ir-on-background: 241 242 235;
+    --ir-surface-variant: 52 58 49;
+
+    --ir-shadow-hero: 0 1px 3px rgba(0, 0, 0, 0.45), 0 16px 34px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --ir-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --ir-shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.45), 0 14px 28px -10px rgba(148, 206, 96, 0.14);
+    --ir-shadow-charcoal: 0 6px 18px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --ir-btn-primary-bg: #3f691a;
+    --ir-btn-primary-hover: #4e8022;
+    --ir-btn-primary-fg: #ffffff;
+    --ir-btn-primary-border: rgba(182, 232, 137, 0.35);
+    --ir-btn-primary-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+    --bg-base: rgb(var(--ir-surface));
+    --bg-surface: rgb(var(--ir-surface-container-lowest));
+    --bg-surface-low: rgb(var(--ir-surface-container-low));
+    --bg-surface-container: rgb(var(--ir-surface-container));
+    --bg-surface-high: rgb(var(--ir-surface-container-high));
+    --color-primary: rgb(var(--ir-primary));
+    --color-primary-container: rgb(var(--ir-primary-container));
+    --color-secondary: rgb(var(--ir-secondary));
+    --color-tertiary: rgb(var(--ir-tertiary));
+    --color-charcoal: rgb(var(--ir-inverse-surface));
+    --border-hairline: rgb(var(--ir-surface-variant));
+    --scrollbar-track: #141613;
+    --scrollbar-thumb: #393f36;
+    --scrollbar-thumb-hover: #586250;
+
+    /* Legacy compatibility variables */
+    --bg-lavender-subtle: #252923;
+    --color-purple-primary: #8fc75c;
+    --color-orange-metallic: #ea580c;
+  }
+
+  /* Intentional Light Mode (Warm Ivory Kinetic Atelier) */
+  [data-theme="light"] {
+    --ir-surface: 250 250 244;
+    --ir-surface-dim: 218 218 213;
+    --ir-surface-bright: 250 250 244;
+    --ir-surface-container-lowest: 255 255 255;
+    --ir-surface-container-low: 244 244 239;
+    --ir-surface-container: 238 238 233;
+    --ir-surface-container-high: 232 232 227;
+    --ir-surface-container-highest: 226 227 222;
+    --ir-on-surface: 26 28 25;
+    --ir-on-surface-variant: 67 73 59;
+    --ir-inverse-surface: 47 49 46;
+    --ir-inverse-on-surface: 241 241 236;
+    --ir-outline: 96 102 88;
+    --ir-outline-variant: 195 201 183;
+    --ir-surface-tint: 63 105 26;
+    --ir-primary: 63 105 26;
+    --ir-on-primary: 255 255 255;
+    --ir-primary-container: 182 232 137;
+    --ir-on-primary-container: 63 105 26;
+    --ir-inverse-primary: 164 213 120;
+    --ir-secondary: 87 98 75;
+    --ir-on-secondary: 255 255 255;
+    --ir-secondary-container: 219 231 201;
+    --ir-on-secondary-container: 93 104 80;
+    --ir-tertiary: 103 93 71;
+    --ir-on-tertiary: 255 255 255;
+    --ir-tertiary-container: 230 216 188;
+    --ir-on-tertiary-container: 104 94 71;
+    --ir-error: 186 26 26;
+    --ir-on-error: 255 255 255;
+    --ir-error-container: 255 218 214;
+    --ir-on-error-container: 147 0 10;
+    --ir-primary-fixed: 191 241 145;
+    --ir-primary-fixed-dim: 164 213 120;
+    --ir-on-primary-fixed: 13 32 0;
+    --ir-on-primary-fixed-variant: 40 80 0;
+    --ir-secondary-fixed: 219 231 201;
+    --ir-secondary-fixed-dim: 191 203 174;
+    --ir-on-secondary-fixed: 21 30 12;
+    --ir-on-secondary-fixed-variant: 64 74 52;
+    --ir-tertiary-fixed: 239 225 196;
+    --ir-tertiary-fixed-dim: 211 197 170;
+    --ir-on-tertiary-fixed: 34 27 9;
+    --ir-on-tertiary-fixed-variant: 79 70 49;
+    --ir-background: 250 250 244;
+    --ir-on-background: 26 28 25;
+    --ir-surface-variant: 226 227 222;
+
+    --ir-shadow-hero: 0 1px 3px rgba(26, 28, 25, 0.04), 0 12px 28px -10px rgba(26, 28, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --ir-shadow-card: 0 1px 2px rgba(26, 28, 25, 0.04), 0 4px 12px -4px rgba(26, 28, 25, 0.05);
+    --ir-shadow-card-hover: 0 2px 6px rgba(26, 28, 25, 0.05), 0 12px 24px -8px rgba(63, 105, 26, 0.12);
+    --ir-shadow-charcoal: 0 4px 14px -4px rgba(26, 28, 25, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --ir-btn-primary-bg: #2f312e;
+    --ir-btn-primary-hover: #1a1c19;
+    --ir-btn-primary-fg: #f1f1ec;
+    --ir-btn-primary-border: rgba(115, 121, 106, 0.35);
+    --ir-btn-primary-shadow: 0 2px 6px rgba(26, 28, 25, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    --bg-lavender-subtle: #f5f3ff;
+    --color-purple-primary: #3f691a;
+    --color-orange-metallic: #ea580c;
+    --scrollbar-track: #f4f4ef;
+    --scrollbar-thumb: #c3c9b7;
+    --scrollbar-thumb-hover: #73796a;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+    background-color: rgb(var(--ir-surface));
+    color: rgb(var(--ir-on-surface));
+    font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  [data-theme="dark"] select,
+  [data-theme="dark"] option {
+    background-color: rgb(var(--ir-surface-container-low));
+    color: rgb(var(--ir-on-surface));
+  }
+
+  /* Keep micro-labels readable without inflating them past body-sm */
+  .text-\[8px\] { font-size: 0.625rem !important; line-height: 0.875rem !important; }
+  .text-\[9px\] { font-size: 0.625rem !important; line-height: 0.9rem !important; }
+  .text-\[10px\] { font-size: 0.656rem !important; line-height: 0.95rem !important; }
+  .text-\[11px\] { font-size: 0.72rem !important; line-height: 1.05rem !important; }
+}
+
+@layer components {
+  /* Semantic Typography Hierarchy (IronRation Kinetic Atelier) */
+  .type-page-title {
+    @apply font-hanken text-[28px] sm:text-headline-xl font-bold text-on-surface tracking-[-0.025em] leading-[1.14] text-balance;
+  }
+  .type-section-title {
+    @apply font-hanken text-[20px] sm:text-headline-lg font-bold text-on-surface tracking-[-0.018em] leading-[1.22];
+  }
+  .type-card-title {
+    @apply font-hanken text-[16.5px] sm:text-headline-md font-semibold text-on-surface tracking-[-0.01em] leading-[1.3];
+  }
+  .type-body {
+    @apply font-sans text-body-md text-secondary leading-[1.6] font-normal;
+  }
+  .type-secondary {
+    @apply font-sans text-body-sm text-secondary leading-[1.45] font-normal;
+  }
+  .type-label {
+    @apply font-hanken text-label-caps-sm uppercase tracking-[0.09em] font-semibold text-outline leading-[1.3];
+  }
+  .type-stat-xl {
+    @apply font-hanken text-metric-numeral-mobile sm:text-metric-numeral font-extrabold tracking-[-0.03em] leading-none tabular-nums;
+  }
+  .type-stat-lg {
+    @apply font-hanken text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] leading-[1.15] tabular-nums;
+  }
+  .type-stat-md {
+    @apply font-hanken text-[16px] sm:text-lg font-bold tracking-[-0.015em] leading-[1.2] tabular-nums;
+  }
+
+  /* Refined Surface Elevation & Depth Hierarchy */
+  .surface-hero {
+    @apply bg-surface-container-lowest rounded-xl border border-outline-variant/65 transition-shadow duration-200;
+    background-image: linear-gradient(180deg, rgba(148, 206, 96, 0.035) 0%, transparent 48%);
+    box-shadow: var(--ir-shadow-hero);
+  }
+  .surface-card {
+    @apply bg-surface-container-lowest rounded-xl border border-surface-variant transition-all duration-200;
+    box-shadow: var(--ir-shadow-card);
+  }
+  .surface-card-interactive {
+    @apply surface-card hover:border-primary/45;
+  }
+  .surface-card-interactive:hover {
+    box-shadow: var(--ir-shadow-card-hover);
+    transform: translateY(-1px);
+  }
+  .surface-charcoal {
+    @apply bg-inverse-surface text-inverse-on-surface rounded-xl border border-outline/25;
+    box-shadow: var(--ir-shadow-charcoal);
+  }
+  .surface-inset {
+    @apply bg-surface-container-low rounded-xl border border-surface-variant/90;
+  }
+  .modal-shell {
+    @apply bg-surface-container-lowest border border-outline-variant/65 rounded-2xl shadow-2xl overflow-hidden relative animate-modal-enter;
+  }
+
+  /* Stitch Kinetic Atelier Action Buttons */
+  .btn-kinetic-primary {
+    @apply inline-flex items-center justify-center font-semibold rounded-lg px-4 py-2.5 min-h-[38px] text-xs uppercase tracking-[0.07em] transition-all duration-150 border active:translate-y-px select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+    background-color: var(--ir-btn-primary-bg);
+    color: var(--ir-btn-primary-fg);
+    border-color: var(--ir-btn-primary-border);
+    box-shadow: var(--ir-btn-primary-shadow);
+  }
+  .btn-kinetic-primary:hover {
+    background-color: var(--ir-btn-primary-hover);
+  }
+  .btn-kinetic-accent {
+    @apply inline-flex items-center justify-center font-bold bg-primary-container text-on-primary-fixed rounded-lg px-4 py-2.5 min-h-[38px] text-xs uppercase tracking-[0.07em] transition-all duration-150 border border-primary/25 hover:bg-primary-fixed-dim active:translate-y-px select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+    box-shadow: 0 2px 6px rgba(63, 105, 26, 0.14);
+  }
+  .btn-kinetic-secondary {
+    @apply inline-flex items-center justify-center font-semibold bg-surface-container-high text-on-surface rounded-lg px-4 py-2.5 min-h-[38px] text-xs uppercase tracking-[0.07em] transition-all duration-150 border border-outline-variant/65 hover:bg-surface-container-highest hover:border-outline/50 active:translate-y-px select-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+  }
+  .btn-kinetic-ghost {
+    @apply inline-flex items-center justify-center font-semibold text-secondary hover:text-on-surface hover:bg-surface-container-high rounded-lg px-3 py-1.5 min-h-[34px] text-xs uppercase tracking-[0.07em] transition-colors duration-150 select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .card-kinetic {
+    @apply surface-card p-space-lg;
+  }
+  /* Tactile 3D Buttons */
+  .btn-3d-purple {
+    @apply relative inline-flex items-center justify-center font-bold text-white bg-purple-600 border border-purple-500 rounded-xl px-5 py-2.5 transition-all duration-150 select-none;
+    box-shadow: 0 4px 0 #5b21b6, 0 8px 14px rgba(124, 58, 237, 0.25);
+  }
+  .btn-3d-purple:hover {
+    @apply bg-purple-500;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #5b21b6, 0 10px 16px rgba(124, 58, 237, 0.3);
+  }
+  .btn-3d-purple:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5b21b6, inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-3d-orange {
+    @apply relative inline-flex items-center justify-center font-bold text-white bg-orange-600 border border-orange-500 rounded-xl px-5 py-2.5 transition-all duration-150 select-none;
+    box-shadow: 0 4px 0 #9a3412, 0 8px 14px rgba(234, 88, 12, 0.25);
+  }
+  .btn-3d-orange:hover {
+    @apply bg-orange-500;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #9a3412, 0 10px 16px rgba(234, 88, 12, 0.3);
+  }
+  .btn-3d-orange:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #9a3412, inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-3d-white {
+    @apply relative inline-flex items-center justify-center font-bold text-on-surface bg-surface-container-lowest border border-surface-variant rounded-xl px-5 py-2.5 transition-all duration-150 select-none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+  .btn-3d-white:hover {
+    @apply bg-surface-container-low text-primary border-primary/40;
+    transform: translateY(-1px);
+  }
+  .btn-3d-white:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #cbd5e1, inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Scaled-Up 3D Submode Buttons (+25-30% Size, Tactile Bevels, Active Push State) */
+  .btn-submode-3d {
+    @apply relative inline-flex items-center justify-center font-extrabold text-sm tracking-wide px-5 py-3 rounded-2xl transition-all duration-150 select-none border-2;
+    box-shadow: 0 4px 0 #c4b5fd, 0 6px 12px rgba(124, 58, 237, 0.1);
+  }
+  .btn-submode-3d:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #c4b5fd, 0 8px 16px rgba(124, 58, 237, 0.15);
+  }
+  .btn-submode-3d:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #c4b5fd, inset 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  .btn-submode-3d.active {
+    @apply bg-purple-600 text-white border-purple-500;
+    box-shadow: 0 4px 0 #5b21b6, 0 8px 16px rgba(124, 58, 237, 0.35);
+  }
+  .btn-submode-3d.active:hover {
+    @apply bg-purple-500;
+    box-shadow: 0 5px 0 #5b21b6, 0 10px 20px rgba(124, 58, 237, 0.4);
+  }
+  .btn-submode-3d.active:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5b21b6, inset 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-submode-orange-3d {
+    @apply relative inline-flex items-center justify-center font-extrabold text-sm tracking-wide px-5 py-3 rounded-2xl transition-all duration-150 select-none border-2;
+    box-shadow: 0 4px 0 #fed7aa, 0 6px 12px rgba(234, 88, 12, 0.1);
+  }
+  .btn-submode-orange-3d:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #fed7aa, 0 8px 16px rgba(234, 88, 12, 0.15);
+  }
+  .btn-submode-orange-3d:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #fed7aa, inset 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  .btn-submode-orange-3d.active {
+    @apply bg-orange-600 text-white border-orange-500;
+    box-shadow: 0 4px 0 #9a3412, 0 8px 16px rgba(234, 88, 12, 0.35);
+  }
+  .btn-submode-orange-3d.active:hover {
+    @apply bg-orange-500;
+    box-shadow: 0 5px 0 #9a3412, 0 10px 20px rgba(234, 88, 12, 0.4);
+  }
+  .btn-submode-orange-3d.active:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #9a3412, inset 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Navigation Deck Links (Industrial Command Deck Theme) */
+  .btn-3d-nav {
+    @apply relative inline-flex items-center justify-center font-semibold text-slate-300 bg-slate-900/80 border border-slate-700/80 rounded-xl px-3.5 py-2 transition-all duration-150 select-none;
+    box-shadow: 0 2px 0 #1e293b, 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+  .btn-3d-nav:hover {
+    @apply text-white bg-slate-800 border-slate-600;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #1e293b, 0 6px 10px rgba(0, 0, 0, 0.3);
+  }
+  .btn-3d-nav:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1e293b, inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  .btn-3d-nav.active {
+    @apply text-white bg-slate-800/90 border-slate-500 font-bold;
+    box-shadow: 0 2px 0 #334155, 0 4px 10px rgba(124, 58, 237, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* Steel Footer Action Buttons */
+  .btn-social-steel {
+    @apply relative inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/90 text-slate-300 hover:text-white hover:border-purple-400/60 hover:bg-slate-800 transition-all duration-150 select-none;
+    box-shadow: 0 2px 0 #1e293b;
+  }
+  .btn-social-steel:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #1e293b;
+  }
+  .btn-social-steel:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #1e293b;
+  }
+
+  /* 3D Interactive Cards */
+  .card-3d-interactive {
+    @apply surface-card-interactive rounded-2xl p-6;
+  }
+  .card-3d-interactive:hover {
+    transform: translateY(-2px);
+  }
+  .card-3d-interactive.active-card {
+    @apply border-primary bg-surface-container-low;
+  }
+
+  .badge-tier-bronze {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-amber-900 bg-gradient-to-r from-amber-100 via-orange-100 to-amber-200 border border-amber-300 shadow-sm;
+  }
+
+  /* ==========================================================================
+     Industrial Training Command Deck Components
+     ========================================================================== */
+  .command-deck-hero {
+    background: radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.18) 0%, transparent 55%),
+                radial-gradient(circle at 15% 75%, rgba(234, 88, 12, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #090c10 0%, #111620 50%, #0d1117 100%);
+    position: relative;
+  }
+
+  .command-deck-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .command-deck-visual-frame {
+    perspective: 1200px;
+  }
+
+  .command-deck-chassis {
+    transform: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(124, 58, 237, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  @media (min-width: 1024px) {
+    .command-deck-chassis {
+      transform: rotateY(-6deg) rotateX(3deg);
+    }
+    .command-deck-chassis:hover {
+      transform: rotateY(-2deg) rotateX(1deg);
+      box-shadow: 0 28px 55px -10px rgba(0, 0, 0, 0.8),
+                  0 0 45px rgba(124, 58, 237, 0.25),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  .btn-command-primary {
+    @apply relative inline-flex items-center justify-center font-bold text-white bg-orange-600 border border-orange-400 rounded-xl px-5 sm:px-6 py-3 sm:py-3.5 transition-all duration-150 select-none;
+    box-shadow: 0 4px 0 #9a3412, 0 8px 16px rgba(234, 88, 12, 0.35);
+  }
+  .btn-command-primary:hover {
+    @apply bg-orange-500 border-orange-300;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #9a3412, 0 12px 20px rgba(234, 88, 12, 0.4);
+  }
+  .btn-command-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #9a3412, inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-command-secondary {
+    @apply relative inline-flex items-center justify-center font-bold text-slate-200 bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 hover:border-slate-500 rounded-xl px-5 sm:px-6 py-3 sm:py-3.5 transition-all duration-150 select-none;
+    box-shadow: 0 4px 0 #1e293b, 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  .btn-command-secondary:hover {
+    @apply text-white;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #1e293b, 0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+  .btn-command-secondary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1e293b, inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .feature-deck-card {
+    @apply surface-card-interactive rounded-2xl p-6 flex flex-col justify-between h-full;
+  }
+  .feature-deck-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Ensure ultra-narrow screens (e.g. 320px) header controls fit without horizontal scrolling */
+@media (max-width: 380px) {
+  header {
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+  header .max-w-7xl > div {
+    gap: 0.25rem;
+  }
+  header .max-w-7xl {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  header button {
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track, #141613);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #393f36);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #586250);
+}
+
+/* ==========================================================================
+   1. Reliable Accessible Keyboard Focus Treatment (IronRation Visual System)
+   ========================================================================== */
+:is(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="link"],
+  [role="checkbox"],
+  [role="radio"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--color-primary, #3f691a) !important;
+  outline-offset: 2px !important;
+}
+
+/* Ensure focus:outline-none utility classes do not suppress keyboard focus */
+.focus\:outline-none:focus-visible {
+  outline: 2px solid var(--color-primary, #3f691a) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   2. Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Substantially reduce / disable existing keyframe animations while preserving visibility */
+  .animate-pulse,
+  .animate-pulse-glow {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .animate-ping {
+    animation: none !important;
+  }
+
+  .animate-bounce {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .animate-fade-in,
+  .animate-modal-enter,
+  .animate-panel-expand {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Disable nonessential interactive hover and active displacement transforms */
+  .btn-3d-purple:hover,
+  .btn-3d-purple:active,
+  .btn-3d-orange:hover,
+  .btn-3d-orange:active,
+  .btn-3d-white:hover,
+  .btn-3d-white:active,
+  .btn-submode-3d:hover,
+  .btn-submode-3d:active,
+  .btn-submode-3d.active:hover,
+  .btn-submode-3d.active:active,
+  .btn-submode-orange-3d:hover,
+  .btn-submode-orange-3d:active,
+  .btn-submode-orange-3d.active:hover,
+  .btn-submode-orange-3d.active:active,
+  .btn-3d-nav:hover,
+  .btn-3d-nav:active,
+  .card-3d-interactive:hover,
+  .surface-card-interactive:hover,
+  .btn-kinetic-primary:active,
+  .btn-kinetic-accent:active,
+  .btn-kinetic-secondary:active,
+  .command-deck-chassis,
+  .command-deck-chassis:hover,
+  .btn-command-primary:hover,
+  .btn-command-primary:active,
+  .btn-command-secondary:hover,
+  .btn-command-secondary:active,
+  .btn-social-steel:hover,
+  .btn-social-steel:active,
+  .feature-deck-card:hover,
+  [class*="hover:-translate"],
+  [class*="hover:translate"],
+  [class*="hover:scale"] {
+    transform: none !important;
+  }
+}
+
+@layer utilities {
+  /* Keep charcoal-surface muted labels readable in Dark Mode while keeping dark border tokens */
+  :where([data-theme="dark"]) .text-outline-variant {
+    color: rgb(195 201 183 / var(--tw-text-opacity, 1));
+  }
+}
+

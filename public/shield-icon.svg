@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="50%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#4c1d95" />
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="60%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#9a3412" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Outer Shield Crest -->
+  <path d="M50 5 L88 20 L80 65 L50 95 L20 65 L12 20 Z" fill="url(#shieldGrad)" stroke="#c4b5fd" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Inner Rim -->
+  <path d="M50 14 L78 26 L72 60 L50 84 L28 60 L22 26 Z" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1.5"/>
+  <!-- Tactical Core Facets -->
+  <path d="M50 16 L50 82 L70 59 L76 27 Z" fill="#ffffff" fill-opacity="0.08" />
+  <!-- Flame / Lightning Core in Metallic Orange -->
+  <path d="M50 24 L58 44 L48 48 L56 70 L38 46 L47 43 Z" fill="url(#orangeGrad)" filter="url(#glow)" />
+</svg>

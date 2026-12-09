@@ -1,0 +1,13 @@
+node_modules
+.env
+.env.local
+.env.*.local
+dist
+backups
+*.backup.sql
+*.dump
+*.sql.gz
+scratch
+supabase/.temp
+.vercel
+*.log
